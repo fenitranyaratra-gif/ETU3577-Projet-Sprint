@@ -25,6 +25,9 @@ public class ClientService {
     public List<Client> getAllClients() {
         return clientRepository.findAll();
     }
+    public Long isaClients() {
+        return clientRepository.isaClients();
+    }
     
     public Optional<Client> getClientById(Long id) {
         return clientRepository.findById(id);

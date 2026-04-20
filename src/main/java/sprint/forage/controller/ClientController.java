@@ -1,7 +1,9 @@
 package sprint.forage.controller;
 
 import sprint.forage.entity.Client;
+import sprint.forage.entity.Demande;
 import sprint.forage.service.ClientService;
+import sprint.forage.service.DemandeService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
@@ -16,6 +18,9 @@ public class ClientController {
 
     @Autowired
     private ClientService clientService;
+    
+    @Autowired
+    private DemandeService demandeService;
 
     @GetMapping("/liste")
     public ModelAndView listeClients() {
@@ -25,6 +30,28 @@ public class ClientController {
         modelAndView.addObject("clients", clients);
         modelAndView.addObject("titre", "Liste Clients");
         modelAndView.addObject("sousTitre", "Gestion an i clients");
+        
+        return modelAndView;
+    }
+    
+    // NOUVELLE METHODE : Afficher les demandes d'un client
+    @GetMapping("/{id}/demandes")
+    public ModelAndView showClientDemandes(@PathVariable Long id) {
+        Client client = clientService.getClientById(id).orElse(null);
+        
+        if (client == null) {
+            ModelAndView modelAndView = new ModelAndView("redirect:/clients/liste");
+            modelAndView.addObject("errorMessage", "Client non trouvé");
+            return modelAndView;
+        }
+        
+        List<Demande> demandes = demandeService.getDemandesByClient(id);
+        
+        ModelAndView modelAndView = new ModelAndView("clients/demandes");
+        modelAndView.addObject("client", client);
+        modelAndView.addObject("demandes", demandes);
+        modelAndView.addObject("titre", "Demandes du Client");
+        modelAndView.addObject("sousTitre", client.getNom());
         
         return modelAndView;
     }
@@ -142,6 +169,4 @@ public class ClientController {
         
         return new ModelAndView("redirect:/clients/liste");
     }
-    
-
 }

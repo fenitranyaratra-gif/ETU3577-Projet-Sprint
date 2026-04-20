@@ -4,6 +4,10 @@ import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
+
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 @Entity
 @Table(name = "demande")
@@ -14,6 +18,7 @@ public class Demande {
     @Column(name = "iddemande")
     private Long idDemande;
     
+    @JsonBackReference
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idclient", nullable = false)
     private Client client;
@@ -32,15 +37,24 @@ public class Demande {
     
     @OneToMany(mappedBy = "demande", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Devis> devis = new ArrayList<>();  
-    @OneToMany(mappedBy = "demande", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private List<DemandeStatus> demandeStatuses = new ArrayList<>(); 
     
+    @JsonManagedReference
+    @OneToMany(mappedBy = "demande")
+    private List<DemandeStatus> demandeStatuses;
+        
     public Demande() {
         this.date = LocalDate.now();
         this.devis = new ArrayList<>();
         this.demandeStatuses = new ArrayList<>();
     }
-    
+    public List<DemandeStatus> getDemandeStatusesSorted() {
+        if (this.demandeStatuses == null) {
+            return new ArrayList<>();
+        }
+        return this.demandeStatuses.stream()
+            .sorted((a, b) -> b.getDate().compareTo(a.getDate()))
+            .collect(Collectors.toList());
+    }
     public Demande(Client client, String lieu, String adresse, String district) {
         this.client = client;
         this.lieu = lieu;
@@ -114,10 +128,27 @@ public class Demande {
     public void setDemandeStatuses(List<DemandeStatus> demandeStatuses) {
         this.demandeStatuses = demandeStatuses;
     }
+    public DemandeStatus getStatusesZao() {
+        if (demandeStatuses == null || demandeStatuses.size() == 0) {
+            return null;
+        }
+
+        DemandeStatus max = demandeStatuses.get(0);
+
+        for (DemandeStatus ds : demandeStatuses) {
+            if (ds.getIdDemandeStatus() > max.getIdDemandeStatus()) {
+                max = ds;
+            }
+        }
+
+        return max;
+    }
     public void addDemandeStatus(DemandeStatus status) {
     if (status != null) {
         this.demandeStatuses.add(status);
         status.setDemande(this);
     }
+    
+    
 }
 }

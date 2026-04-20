@@ -9,6 +9,8 @@ import java.util.Optional;
 public interface StatusRepository extends JpaRepository<Status, Long> {
     
     Optional<Status> findByLibelle(String libelle);
-    
+
+    boolean existsByLibelle(String libelle);
+
 
 }

@@ -3,6 +3,8 @@ package sprint.forage.entity;
 import jakarta.persistence.*;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+
 @Entity
 @Table(name = "client")
 public class Client {
@@ -17,7 +19,7 @@ public class Client {
     
     @Column(name = "contact", nullable = false, length = 100)
     private String contact;
-    
+    @JsonManagedReference
     @OneToMany(mappedBy = "client", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Demande> demandes;
     

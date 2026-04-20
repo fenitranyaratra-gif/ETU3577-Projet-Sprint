@@ -17,15 +17,13 @@ public class TypeDevis {
     
     @OneToMany(mappedBy = "typeDevis", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Devis> devis;
-    
-    // Constructeurs
+
     public TypeDevis() {}
     
     public TypeDevis(String libelle) {
         this.libelle = libelle;
     }
     
-    // Getters et Setters
     public Long getIdTypeDevis() {
         return idTypeDevis;
     }

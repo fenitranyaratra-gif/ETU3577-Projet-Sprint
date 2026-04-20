@@ -33,9 +33,10 @@ CREATE TABLE DetailsDevis (
     idDetailsDevis SERIAL PRIMARY KEY,
     idDevis INTEGER NOT NULL,
     libelle VARCHAR(255) NOT NULL,
-    montant DECIMAL(15, 2) 
+    prix_unitaire DECIMAL(15, 2) NOT NULL DEFAULT 0,
+    quantite INTEGER NOT NULL DEFAULT 1,
+    CONSTRAINT fk_details_devis FOREIGN KEY (idDevis) REFERENCES Devis(idDevis) ON DELETE CASCADE
 );
-
 CREATE TABLE Status (
     idStatus SERIAL PRIMARY KEY,
     libelle VARCHAR(100) NOT NULL UNIQUE
@@ -47,16 +48,20 @@ CREATE TABLE DemandeStatus (
     idStatus INTEGER NOT NULL,
     date DATE NOT NULL DEFAULT CURRENT_DATE
 );
-
--- INSERT INTO Status (libelle) VALUES 
--- ('En attente'),
--- ('Approuvé'),
--- ('Rejeté'),
--- ('En cours de traitement'),
--- ('Terminé');
--- INSERT INTO TypeDevis (libelle) VALUES 
--- ('Etude'),
--- ('Forage');
+ALTER TABLE Demande 
+ALTER COLUMN date TYPE TIMESTAMP;
+INSERT INTO Status (libelle) VALUES 
+('Cree'),
+('Devis Etude Cree'),
+('Devis Forage Cree'),
+('Devis Etude Aprouve'),
+('Devis Etude Rejete'),
+('Devis Forage Aprouve'),
+('Devis Forage Rejete'),
+('Termine');
+INSERT INTO TypeDevis (libelle) VALUES 
+('Etude'),
+('Forage');
 -- -- 1. Insertion d'un Devis (lié au TypeDevis 1 et à la Demande 1)
 -- INSERT INTO Devis (idTypeDevis, date, idDemande) 
 -- VALUES (1, CURRENT_DATE, 2);

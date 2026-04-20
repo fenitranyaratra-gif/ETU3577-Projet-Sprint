@@ -29,7 +29,6 @@ public class Devis {
     @OneToMany(mappedBy = "devis", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<DetailsDevis> detailsDevis;
     
-    // Constructeurs
     public Devis() {
         this.date = LocalDate.now();
     }
@@ -40,7 +39,6 @@ public class Devis {
         this.date = LocalDate.now();
     }
     
-    // Getters et Setters
     public Long getIdDevis() {
         return idDevis;
     }

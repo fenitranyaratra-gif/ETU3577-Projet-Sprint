@@ -20,6 +20,9 @@ public interface ClientRepository extends JpaRepository<Client, Long> {
     
     @Query("SELECT c FROM Client c LEFT JOIN FETCH c.demandes WHERE c.idClient = :id")
     Optional<Client> findByIdWithDemandes(@Param("id") Long id);
+
+    @Query("SELECT COUNT(c) FROM Client c")
+    long isaClients();
     
     boolean existsByContact(String contact);
 }

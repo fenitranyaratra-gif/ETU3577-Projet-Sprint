@@ -19,19 +19,23 @@ public class DetailsDevis {
     @Column(name = "libelle", nullable = false, length = 255)
     private String libelle;
     
-    @Column(name = "montant", nullable = false, precision = 15, scale = 2)
+    @Column(name = "prix_unitaire", nullable = false, precision = 15, scale = 2)
+    private BigDecimal prixUnitaire;
+    
+    @Column(name = "quantite", nullable = false)
+    private Integer quantite;
+    
+    @Transient
     private BigDecimal montant;
     
-    // Constructeurs
     public DetailsDevis() {}
     
-    public DetailsDevis(Devis devis, String libelle, BigDecimal montant) {
-        this.devis = devis;
+    public DetailsDevis(String libelle, BigDecimal prixUnitaire, Integer quantite) {
         this.libelle = libelle;
-        this.montant = montant;
+        this.prixUnitaire = prixUnitaire;
+        this.quantite = quantite;
     }
     
-    // Getters et Setters
     public Long getIdDetailsDevis() {
         return idDetailsDevis;
     }
@@ -56,8 +60,27 @@ public class DetailsDevis {
         this.libelle = libelle;
     }
     
+    public BigDecimal getPrixUnitaire() {
+        return prixUnitaire;
+    }
+    
+    public void setPrixUnitaire(BigDecimal prixUnitaire) {
+        this.prixUnitaire = prixUnitaire;
+    }
+    
+    public Integer getQuantite() {
+        return quantite;
+    }
+    
+    public void setQuantite(Integer quantite) {
+        this.quantite = quantite;
+    }
+    
     public BigDecimal getMontant() {
-        return montant;
+        if (prixUnitaire != null && quantite != null) {
+            return prixUnitaire.multiply(BigDecimal.valueOf(quantite));
+        }
+        return BigDecimal.ZERO;
     }
     
     public void setMontant(BigDecimal montant) {

@@ -31,11 +31,15 @@
                     %>
                         <tr>
                             <td class="ps-4 fw-medium"><%= client.getIdClient() %></td>
-                            <td class="text-secondary"><%= client.getNom() %></td>
+                            <td class="text-secondary">
+                                <a href="/clients/<%= client.getIdClient() %>/demandes" class="text-decoration-none fw-bold">
+                                    <%= client.getNom() %>
+                                </a>
+                            </td>
                             <td class="text-secondary"><%= client.getContact() %></td>
                             <td class="text-center">
-                                <a href="/clients/modifier/<%= client.getIdClient() %>" class="btn btn-sm btn-warning">Modifier</a>
-                                <a href="/clients/supprimer/<%= client.getIdClient() %>" class="btn btn-sm btn-danger" onclick="return confirm('Supprimer ce client ?')">Supprimer</a>
+                                <a href="/clients/modifier/<%= client.getIdClient() %>" class="btn btn-sm btn-outline-primary">Modifier</a>
+                                <a href="/clients/supprimer/<%= client.getIdClient() %>" class="btn btn-sm btn-outline-danger" onclick="return confirm('Supprimer ce client ?')">Supprimer</a>
                             </td>
                         </tr>
                     <%
@@ -53,4 +57,15 @@
         </div>
     </div>
 </div>
+
+<style>
+    .text-secondary a {
+        color: #2c3e50;
+        transition: color 0.2s;
+    }
+    .text-secondary a:hover {
+        color: #667eea;
+        text-decoration: underline !important;
+    }
+</style>
 

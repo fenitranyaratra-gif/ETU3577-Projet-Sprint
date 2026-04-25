@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -32,7 +33,30 @@ public class DemandeService {
     
     @Autowired
     private DemandeStatusRepository demandeStatusRepository;
-    
+    public Long countAllDemandes() {
+    return demandeRepository.count();
+}
+public List<Demande> getDemandesByClient(Long clientId) {
+    return demandeRepository.findByClientIdClient(clientId);
+}
+public List<Demande> getDemandesByStatut(String statutLibelle) {
+    return demandeRepository.findDemandesByStatut(statutLibelle);
+}
+
+public List<Demande> getDemandesAvecDevis() {
+    return demandeRepository.findDemandesAvecDevis();
+}
+
+public List<Demande> getDemandesSansDevis() {
+    return demandeRepository.findDemandesSansDevis();
+}
+
+public Long countDemandesAvecDevis() {
+    return demandeRepository.countDemandesAvecDevis();
+}
+public Long countDemandesSansDevis() {
+    return demandeRepository.countDemandesSansDevis();
+}
     public Demande createDemande(Demande demande, Long clientId) {
         Client client = clientRepository.findById(clientId)
             .orElseThrow(() -> new RuntimeException("Tsita: " + clientId));
@@ -46,13 +70,13 @@ public class DemandeService {
         
         Demande enregistreDemande = demandeRepository.save(demande);
         
-        Status initialStatutVoalohan = statusRepository.findByLibelle("Crée")
+        Status initialStatutVoalohan = statusRepository.findByLibelle("Cree")
             .orElseThrow(() -> new RuntimeException("Inseerer any @ BAse"));
-        
+
         DemandeStatus demandeStatus = new DemandeStatus();
         demandeStatus.setDemande(enregistreDemande);
         demandeStatus.setStatus(initialStatutVoalohan);
-        demandeStatus.setDate(LocalDate.now());
+        demandeStatus.setDate(LocalDateTime.now());
         
         DemandeStatus enregistreDemandeStatus = demandeStatusRepository.save(demandeStatus);
         enregistreDemande.addDemandeStatus(enregistreDemandeStatus);
@@ -68,7 +92,14 @@ public class DemandeService {
         return demandeRepository.findById(id);
     }
     
+    public Demande getDemandeWithStatuses(Long id) {
+        return demandeRepository.findByIdWithStatuses(id).orElse(null);
+    }
 
+    public DemandeStatus getCurrentStatus(Long demandeId) {
+        return demandeRepository.findCurrentStatusByDemande(demandeId).orElse(null);
+    }
+    
     public Demande updateDemande(Long id, Demande demandeDetails) {
         Demande demande = demandeRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("TSy hita " + id));
@@ -83,14 +114,10 @@ public class DemandeService {
         return demandeRepository.save(demande);
     }
     
+    @Transactional
     public void deleteDemande(Long id) {
         Demande demande = demandeRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("tsy hita l'id: " + id));
-        
-        if (demande.getDevis() != null && !demande.getDevis().isEmpty()) {
-            throw new RuntimeException("Impossible ");
-        }
-        
         demandeRepository.delete(demande);
     }
 }

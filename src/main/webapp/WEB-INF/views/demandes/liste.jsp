@@ -22,6 +22,7 @@
                         <th class="py-3 text-muted fw-semibold">Lieu</th>
                         <th class="py-3 text-muted fw-semibold">District</th>
                         <th class="py-3 text-muted fw-semibold">Date</th>
+                        <th class="py-3 text-muted fw-semibold">statut</th>
                         <th class="py-3 text-muted fw-semibold text-center">Actions</th>
                     </tr>
                 </thead>
@@ -37,9 +38,12 @@
                             <td class="text-secondary"><%= demande.getLieu() %></td>
                             <td class="text-secondary"><%= demande.getDistrict() %></td>
                             <td class="text-secondary"><%= demande.getDate() %></td>
+                            <td class="text-secondary"><%= demande.getStatusesZao().getNomStatus() %></td>
                             <td class="text-center">
-                                <a href="/demandes/modifier/<%= demande.getIdDemande() %>" class="btn btn-sm btn-warning">Modifier</a>
-                                <a href="/demandes/supprimer/<%= demande.getIdDemande() %>" class="btn btn-sm btn-danger" onclick="return confirm('Supprimer cette demande ?')">Supprimer</a>
+                                <a href="/demandes/modifier/<%= demande.getIdDemande() %>" class="btn btn-sm">Modifier</a>
+                                
+                                <a href="/demandes/supprimer/<%= demande.getIdDemande() %>" class="btn btn-sm" onclick="return confirm('Supprimer cette demande ?')">Supprimer</a>
+                                <a href="/demande-status/historique/<%= demande.getIdDemande() %>" class="btn btn-sm">Historique</a>
                             </td>
                         </tr>
                     <%

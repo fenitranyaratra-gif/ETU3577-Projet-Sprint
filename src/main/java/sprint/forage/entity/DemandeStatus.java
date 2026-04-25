@@ -2,6 +2,10 @@ package sprint.forage.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Table(name = "demandestatus")
@@ -12,6 +16,7 @@ public class DemandeStatus {
     @Column(name = "iddemandestatus")
     private Long idDemandeStatus;
     
+    @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "iddemande", nullable = false)
     private Demande demande;
@@ -21,20 +26,29 @@ public class DemandeStatus {
     private Status status;
     
     @Column(name = "date", nullable = false)
-    private LocalDate date;
+    private LocalDateTime date;
     
-    // Constructeurs
+    @Column(name = "observation", columnDefinition = "TEXT")
+    private String observation;
+
+    // Ajoutez getter et setter
+    public String getObservation() {
+        return observation;
+    }
+
+    public void setObservation(String observation) {
+        this.observation = observation;
+    }
     public DemandeStatus() {
-        this.date = LocalDate.now();
+        this.date = LocalDateTime.now();
     }
     
     public DemandeStatus(Demande demande, Status status) {
         this.demande = demande;
         this.status = status;
-        this.date = LocalDate.now();
+        this.date = LocalDateTime.now();
     }
     
-    // Getters et Setters
     public Long getIdDemandeStatus() {
         return idDemandeStatus;
     }
@@ -54,16 +68,18 @@ public class DemandeStatus {
     public Status getStatus() {
         return status;
     }
-    
+    public String getNomStatus() {
+        return status.getLibelle();
+    }
     public void setStatus(Status status) {
         this.status = status;
     }
     
-    public LocalDate getDate() {
+    public LocalDateTime getDate() {
         return date;
     }
     
-    public void setDate(LocalDate date) {
+    public void setDate(LocalDateTime date) {
         this.date = date;
     }
 }

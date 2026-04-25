@@ -9,7 +9,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
-    
+    <!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap JS + Popper.js -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- jQuery (optionnel mais recommandé) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>ss
     <style>
         :root {
             --sidebar-bg: #1a1a2e;
@@ -140,7 +147,21 @@
                     <i class="bi bi-file-text"></i> Demandes
                 </a>
             </li>
-            
+            <li class="nav-item">
+                <a class="nav-link" href="/devis/liste">
+                    <i class="bi bi-file-text"></i>Devis
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/demande-status/ajouter">
+                    <i class="bi bi-file-text"></i>Ajout statut
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/stats/affera">
+                    <i class="bi bi-file-text"></i>Chiffre d 'Affera
+                </a>
+            </li>
         </ul>
     </div>
     <div class="main-content">

@@ -3,6 +3,8 @@ package sprint.forage.entity;
 import jakarta.persistence.*;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 @Entity
 @Table(name = "status")
 public class Status {
@@ -15,10 +17,7 @@ public class Status {
     @Column(name = "libelle", nullable = false, length = 100, unique = true)
     private String libelle;
     
-    @OneToMany(mappedBy = "status", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private List<DemandeStatus> demandeStatuses;
-    
-    // Constructeurs
+
     public Status() {}
     
     public Status(String libelle) {
@@ -41,12 +40,5 @@ public class Status {
     public void setLibelle(String libelle) {
         this.libelle = libelle;
     }
-    
-    public List<DemandeStatus> getDemandeStatuses() {
-        return demandeStatuses;
-    }
-    
-    public void setDemandeStatuses(List<DemandeStatus> demandeStatuses) {
-        this.demandeStatuses = demandeStatuses;
-    }
+
 }
